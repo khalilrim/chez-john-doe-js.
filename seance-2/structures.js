@@ -8,34 +8,60 @@ import { verifier, bilan } from "../outils/verifier.js";
 
 // 1. Une Map id → plat
 function indexerParId(liste) {
-  // À compléter
+    return new Map(liste.map((p) => [p.id, p]));
 }
 
 // 2. Une Map nom du client → nombre de commandes
 function commandesParClient(liste) {
-  // À compléter
+    const resultat = new Map();
+
+    for (const commande of liste) {
+        const client = commande.client;
+        resultat.set(client, (resultat.get(client) ?? 0) + 1);
+    }
+
+    return resultat;
 }
 
 // 3. Une NOUVELLE Map où le stock du plat a diminué ; erreur "Stock insuffisant" si négatif
 function retirerDuStock(stock, platId, quantite) {
-  // À compléter
+    const nouveauStock = new Map(stock);
+    const reste = (nouveauStock.get(platId) ?? 0) - quantite;
+
+    if (reste < 0) {
+        throw new Error("Stock insuffisant");
+    }
+
+    nouveauStock.set(platId, reste);
+    return nouveauStock;
 }
 
 // ---------- Étape 2 : Set ----------
 
 // 4. Le Set des noms de clients
 function clientsUniques(liste) {
-  // À compléter
+    return new Set(liste.map((c) => c.client));
 }
 
 // 5. Le Set des platId commandés au moins une fois
 function platsCommandes(liste) {
-  // À compléter
+    const resultat = new Set();
+
+    for (const commande of liste) {
+        for (const ligne of commande.lignes) {
+            resultat.add(ligne.platId);
+        }
+    }
+
+    return resultat;
 }
 
 // 6. Les NOMS des plats qui ne sont dans aucune commande
 function platsJamaisCommandes(carte, liste) {
-  // À compléter
+    const commandes = platsCommandes(liste);
+
+    return carte.filter((p) => !commandes.has(p.id))
+                .map((p) => p.nom);
 }
 
 // ---------- Vérifications : ne pas modifier ----------

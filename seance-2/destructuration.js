@@ -5,47 +5,62 @@ import { plats, commandes } from "../donnees/menu.js";
 import { verifier, bilan } from "../outils/verifier.js";
 
 // 1. "Commande 101 – Koffi (Cocody)" — destructurez dans les paramètres
-function resumerCommande(commande) {
-  // À compléter
+function resumerCommande({ id, client, adresse: { quartier } }) {
+    return `Commande ${id} – ${client} (${quartier})`;
 }
+  // À compléter
+
 
 // 2. categorie vaut "plat" et disponible vaut true par défaut
-function creerPlat({ nom, prix, categorie, disponible }) {
+function creerPlat({ nom, prix, categorie = "plat", disponible = true }) {
+  return { nom, prix, categorie, disponible };
   // À compléter
 }
 
 // 3. Une copie du plat sans la propriété id
 function sansIdentifiant(plat) {
-  // À compléter
+  const { id, ...rest } = plat;
+  return rest;
 }
 
 // 4. { premier, reste }
 function premierEtLeReste(liste) {
-  // À compléter
+  const [premier, ...reste] = liste;
+  return { premier, reste };
 }
 
 // 5. [a, b] devient [b, a]
-function echanger(paire) {
-  // À compléter
+function echanger([a, b]) {
+    return [b, a];
 }
+  // À compléter
+
 
 // 6. La somme de tous les arguments
 function total(...prix) {
+  return prix.reduce((acc, curr) => acc + curr, 0);
   // À compléter
 }
 
 // 7. Les réglages par défaut, remplacés par les choix du client
 function fusionnerReglages(choix) {
+  const reglagesParDefaut = { livraison: true, couverts: 1, piment: "moyen" };
+  return { ...reglagesParDefaut, ...choix };
+
   // À compléter
 }
 
 // 8. Le quartier de la commande, ou "inconnu" — une seule ligne avec find, ?. et ??
 function quartierDeLaCommande(liste, id) {
-  // À compléter
+    return liste.find((c) => c.id === id)?.adresse?.quartier ?? "inconnu";
 }
+  // À compléter
+
 
 // 9. Le prix le plus élevé, avec Math.max et ...
 function prixLePlusEleve(liste) {
+  const prix = liste.map((plat) => plat.prix);
+  return Math.max(...prix);
   // À compléter
 }
 
